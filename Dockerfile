@@ -16,9 +16,9 @@ RUN apt-get update \
 
 RUN npm install -g \
     --allow-scripts=openclaw \
-    openclaw@2026.12.8 \
+    openclaw@2026.12.15 \
   && node --version | grep -Eq '^v26\.' \
-  && openclaw --version | grep -Eq '^OpenClaw 2026\.12\.8( |$)'
+  && openclaw --version | grep -Eq '^OpenClaw 2026\.12\.15( |$)'
 RUN npm install -g clawhub@latest
 
 WORKDIR /app
