@@ -30,7 +30,7 @@ jobs:
             const templatePatterns = [
               /<!--.*?-->/gs,
               /^## .+$/gm,
-              /^- \[ \] .+$/gm,
+              /^- \[[ xX]\] .+$/gm,
               /^Fixes #\s*$/gm,
             ];
             let strippedBody = body;
