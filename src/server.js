@@ -1821,8 +1821,12 @@ app.use(async (req, res) => {
     }
   }
 
-  if (req.path === "/openclaw" && !req.query.token) {
-    return res.redirect(`/openclaw?token=${OPENCLAW_GATEWAY_TOKEN}`);
+  // The Control UI has no /openclaw route, so send it to chat. The token goes in
+  // the fragment to keep it out of request logs.
+  if (req.path === "/openclaw" || req.path === "/openclaw/") {
+    return res.redirect(
+      `/chat#token=${encodeURIComponent(OPENCLAW_GATEWAY_TOKEN)}`,
+    );
   }
 
   return proxy.web(req, res, { target: GATEWAY_TARGET });
